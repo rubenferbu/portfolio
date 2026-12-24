@@ -2,7 +2,7 @@ export const siteConfig = {
   url: "https://rubenfernandez.vercel.app/",
   name: "Rubén Fernández",
   initials: "RF",
-  tagline: "Junior Full-Stack Developer",
+  tagline: "Sistemas, desarrollo y ciberseguridad",
   email: "rubenferbu@gmail.com",
   social: {
     github: "https://github.com/rubenferbu",
@@ -10,7 +10,7 @@ export const siteConfig = {
   },
   about: {
     whatIDo:
-      "Soy desarrollador Full-Stack junior, formándome en The Powerd. Mi base combina desarrollo web (frontend y backend), desarrollo móvil con Kotlin y Jetpack Compose, y una formación activa en ciberseguridad. Soy autodidacta: me gusta entender el porqué de cada herramienta antes de usarla, no solo aplicarla.",
+      "Soy desarrollador Full-Stack junior, formándome en The Power. Mi base combina desarrollo web (frontend y backend), desarrollo móvil con Kotlin y Jetpack Compose, y una formación activa en ciberseguridad. Soy autodidacta: me gusta entender el porqué de cada herramienta antes de usarla, no solo aplicarla.",
     whatIDoPoints: [
       "Desarrollo web Full-Stack: frontend y backend",
       "Desarrollo móvil con Kotlin y Jetpack Compose",
@@ -39,12 +39,12 @@ export const siteConfig = {
       "Estoy buscando mi primera oportunidad como desarrollador junior, y también abierto a colaboraciones freelance. Actualmente en Carmona (Sevilla), con disponibilidad para trabajar en remoto o desplazarme según el proyecto.",
   },
   featuredRepos: [
-    { repo: "rubenferbu/pinterest-async", area: "dev" },
-    { repo: "rubenferbu/Galeria-JS", area: "dev" },
-    { repo: "rubenferbu/timetrackpro", area: "dev" },
-    { repo: "rubenferbu/Proyecto-Backend", area: "dev" },
-    { repo: "rubenferbu/Javascript-Basico", area: "dev" },
-    { repo: "rubenferbu/CyberWatch", area: "security" },
+    { repo: "rubenferbu/timetrackpro", area: "dev", summary: "TimeTrack Pro es mi proyecto de registro de tiempo." },
+    { repo: "rubenferbu/CyberWatch", area: "security", summary: "CyberWatch es mi proyecto de ciberseguridad." },
+    { repo: "rubenferbu/pinterest-async", area: "dev", summary: "Interfaz de galer\u00eda con carga as\u00edncrona." },
+    { repo: "rubenferbu/Galeria-JS", area: "dev", summary: "Galer\u00eda de im\u00e1genes en JavaScript." },
+    { repo: "rubenferbu/Proyecto-Backend", area: "dev", summary: "Proyecto de desarrollo del lado del servidor." },
+    { repo: "rubenferbu/Javascript-Basico", area: "dev", summary: "Ejercicios de fundamentos de JavaScript." },
   ],
   credentials: [
     {

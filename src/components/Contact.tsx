@@ -1,5 +1,6 @@
 "use client";
 
+import { siteConfig } from "@/src/config/site";
 import { useActionState } from "react";
 import * as motion from "motion/react-client";
 import { sendContactMessage } from "@/src/app/contact/actions";
@@ -40,6 +41,10 @@ export default function Contact() {
                         desplazarme según el proyecto.
                     </p>
                     <p className="text-sm font-medium">¿Hablamos?</p>
+                    <a className="break-all underline" href={"mailto:" + siteConfig.email}>{siteConfig.email}</a>
+                    <span className="sr-only" role="status" aria-live="polite">
+                        {isPending ? "Enviando..." : state.success ? "Mensaje enviado" : ""}
+                    </span>
                 </div>
 
                 {state.success ? (
@@ -51,21 +56,24 @@ export default function Contact() {
                     </div>
                 ) : (
                     <form action={formAction} className="flex flex-col gap-4">
-                        <input
+                        <label htmlFor="contact-name">Nombre</label>
+                        <input id="contact-name" maxLength={100}
                             type="text"
                             name="name"
                             placeholder="Tu nombre"
                             required
                             className="rounded-lg border border-neutral-300 px-4 py-2 text-sm dark:border-neutral-700 dark:bg-neutral-900 focus:border-neutral-500 focus:outline-none dark:focus:border-neutral-400"
                         />
-                        <input
+                        <label htmlFor="contact-email">Correo</label>
+                        <input id="contact-email" maxLength={254}
                             type="email"
                             name="email"
                             placeholder="Tu email"
                             required
                             className="rounded-lg border border-neutral-300 px-4 py-2 text-sm dark:border-neutral-700 dark:bg-neutral-900 focus:border-neutral-500 focus:outline-none dark:focus:border-neutral-400"
                         />
-                        <textarea
+                        <label htmlFor="contact-message">Mensaje</label>
+                        <textarea id="contact-message" maxLength={5000}
                             name="message"
                             placeholder="Tu mensaje"
                             required
@@ -83,7 +91,7 @@ export default function Contact() {
                         </motion.button>
 
                         {state.error && (
-                            <p className="text-sm text-red-500">{state.error}</p>
+                            <p role="alert" className="text-sm text-red-500">{state.error}</p>
                         )}
                     </form>
                 )}

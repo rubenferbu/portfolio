@@ -15,8 +15,8 @@ async function handleUpload(
   try {
     const url = await uploadFile(formData);
     return { url };
-  } catch (error) {
-    return { error: error instanceof Error ? error.message : "Error desconocido" };
+  } catch {
+    return { error: "No se pudo guardar. Revisa los datos y vuelve a intentarlo." };
   }
 }
 

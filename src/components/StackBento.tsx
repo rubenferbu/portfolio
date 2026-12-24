@@ -1,6 +1,5 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { motion } from "motion/react";
 import { SiJavascript, SiTypescript, SiReact, SiKotlin } from "react-icons/si";
@@ -73,14 +72,15 @@ function Cell({ tech, emphasis }: { tech: StackItem; emphasis: "big" | "small" }
 
 export default function StackBento({ stack }: { stack: StackItem[] }) {
     const searchParams = useSearchParams();
-    const [active, setActive] = useState<FilterKey>("destacados");
+    const param = searchParams.get("interes");
+    const active: FilterKey = param === "web" || param === "mobile" || param === "security"
+        ? param : "destacados";
 
-    useEffect(() => {
-        const param = searchParams.get("interes");
-        if (param === "web" || param === "mobile" || param === "security" || param === "destacados") {
-            setActive(param);
-        }
-    }, [searchParams]);
+    function setActive(key: FilterKey) {
+        const url = new URL(window.location.href);
+        url.searchParams.set("interes", key);
+        window.history.replaceState(null, "", url);
+    }
 
     const visibleTechs =
         active === "destacados" ? stack : stack.filter((t) => t.subArea === active);

@@ -1,7 +1,6 @@
 import { getFeaturedRepos } from "@/src/lib/github";
 import { siteConfig } from "@/src/config/site";
 import * as motion from "motion/react-client";
-import { Star } from "lucide-react";
 
 const HIGHLIGHT_REPOS = ["rubenferbu/CyberWatch", "rubenferbu/timetrackpro"];
 const HIGHLIGHT_CREDENTIALS = ["google-cybersecurity", "sage-200"];

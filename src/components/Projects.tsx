@@ -5,10 +5,12 @@ export default async function Projects() {
     const repos = await getFeaturedRepos();
 
     return (
-        <section id="proyectos" className="mx-auto max-w-5xl px-4 py-20">
-            <h2 className="mb-10 text-center text-3xl font-bold tracking-tight">
-                Proyectos
-            </h2>
+        <section id="proyectos" className="section wrap">
+            <div className="sectionhead">
+              <div><p className="eyebrow">Portfolio / proyectos destacados</p>
+              <h2>Trabajo que se puede demostrar.</h2></div>
+              <p>Explora el c&oacute;digo de cada proyecto. Las miniaturas son ilustraciones con datos ficticios.</p>
+            </div>
             <ProjectsClient repos={repos} />
         </section>
     );

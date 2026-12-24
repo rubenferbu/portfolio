@@ -1,5 +1,6 @@
+import Image from "next/image";
 import * as motion from "motion/react-client";
-import { getConfigValue } from "@/src/lib/global-config";
+import { approvedFile } from "@/src/lib/global-config";
 
 interface HeroProps {
     name: string;
@@ -7,7 +8,6 @@ interface HeroProps {
     tagline: string;
     githubUrl: string;
     linkedinUrl: string;
-    email: string;
 }
 
 export default async function Hero({
@@ -16,10 +16,8 @@ export default async function Hero({
     tagline,
     githubUrl,
     linkedinUrl,
-    email,
 }: HeroProps) {
-    const photoUrl = await getConfigValue("photoUrl");
-    const cvUrl = await getConfigValue("cvUrl");
+    const [photoUrl, cvUrl] = await Promise.all([approvedFile("photoUrl"), approvedFile("cvUrl")]);
     return (
         <motion.section
             id="inicio"
@@ -47,7 +45,7 @@ export default async function Hero({
             />
 
             {photoUrl ? (
-                <img
+                <Image width={80} height={80} unoptimized
                     src={photoUrl}
                     alt={name}
                     className="h-20 w-20 rounded-full object-cover"
@@ -60,17 +58,15 @@ export default async function Hero({
 
             <div className="max-w-2xl space-y-3">
                 <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-                    Construyo software pensando en protegerlo.
+                    {name}
                 </h1>
-                <p className="text-lg text-neutral-500 dark:text-neutral-400">
-                    Del código a la ciberseguridad — aprendo construyendo.
-                </p>
-                <p className="pt-2 text-sm font-medium text-neutral-600 dark:text-neutral-400">
-                    {name} — {tagline}
-                </p>
+                <p className="text-xl font-medium">{tagline}</p>
             </div>
 
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                <a href="#proyectos" className="rounded-lg bg-accent-dev px-5 py-2 text-sm font-semibold text-accent-dev-foreground">
+                    Ver proyectos
+                </a>
                 {cvUrl ? (
                     <motion.a
                         whileHover={{ scale: 1.05 }}
@@ -82,16 +78,7 @@ export default async function Hero({
                     >
                         Descargar CV
                     </motion.a>
-                ) : (
-                    <button
-                        type="button"
-                        disabled
-                        title="Próximamente"
-                        className="cursor-not-allowed rounded-lg border border-neutral-300 px-5 py-2 text-sm font-medium text-neutral-400 dark:border-neutral-700 dark:text-neutral-600"
-                    >
-                        Descargar CV
-                    </button>
-                )}
+                ) : null}
 
                 <motion.a
                     whileHover={{ scale: 1.05 }}
@@ -118,7 +105,7 @@ export default async function Hero({
                 <motion.a
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.97 }}
-                    href={`mailto:${email}`}
+                    href="#contacto"
                     className="rounded-lg bg-neutral-900 px-5 py-2 text-sm font-medium text-white transition-colors hover:bg-neutral-700 dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-200"
                 >
                     Contacto

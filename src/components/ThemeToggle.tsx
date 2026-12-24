@@ -1,14 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import { Sun, Moon } from "lucide-react";
 
-export default function ThemeToggle() {
-    const { theme, setTheme } = useTheme();
-    const [mounted, setMounted] = useState(false);
+const subscribe = () => () => {};
 
-    useEffect(() => setMounted(true), []);
+export default function ThemeToggle() {
+    const { resolvedTheme: theme, setTheme } = useTheme();
+    const mounted = useSyncExternalStore(subscribe, () => true, () => false);
 
     if (!mounted) {
         return <div className="h-9 w-9" />; // espacio reservado, evita "salto" de layout

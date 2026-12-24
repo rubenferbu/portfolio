@@ -1,23 +1,13 @@
-import { auth, signOut } from "@/src/auth";
+import { requireAdmin, signOut } from "@/src/auth";
 import UploadForm from "@/src/app/admin/UploadForm";
 import Link from "next/link";
-import { getConfigValue } from "@/src/lib/global-config";
+import { readContent } from "@/src/lib/global-config";
 import ContentForm from "@/src/app/admin/ContentForm";
 import { siteConfig } from "@/src/config/site";
 
 export default async function AdminPage() {
-  const session = await auth();
-
-  const whatIDo = (await getConfigValue("whatIDo")) ?? siteConfig.about.whatIDo;
-  const goals = (await getConfigValue("goals")) ?? siteConfig.about.goals;
-  const whatIDoPointsRaw = await getConfigValue("whatIDoPoints");
-  const goalsPointsRaw = await getConfigValue("goalsPoints");
-  const whatIDoPoints = whatIDoPointsRaw
-    ? whatIDoPointsRaw.split("\n").filter(Boolean)
-    : [...siteConfig.about.whatIDoPoints];
-  const goalsPoints = goalsPointsRaw
-    ? goalsPointsRaw.split("\n").filter(Boolean)
-    : [...siteConfig.about.goalsPoints];
+  const session = await requireAdmin();
+  const { whatIDo, goals, whatIDoPoints, goalsPoints } = await readContent(siteConfig.about);
 
   return (
     <main className="mx-auto max-w-2xl px-4 py-20">
@@ -34,7 +24,7 @@ export default async function AdminPage() {
       </p>
 
       <div className="mt-8 grid gap-6 sm:grid-cols-2">
-        <UploadForm label="Foto de perfil" accept="image/*" fieldName="photo" />
+        <UploadForm label="Foto de perfil" accept="image/jpeg,image/png,image/webp" fieldName="photo" />
         <UploadForm label="CV (PDF)" accept="application/pdf" fieldName="cv" />
       </div>
 
@@ -50,6 +40,7 @@ export default async function AdminPage() {
       <form
         action={async () => {
           "use server";
+          await requireAdmin();
           await signOut({ redirectTo: "/" });
         }}
       >

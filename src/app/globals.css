@@ -4,7 +4,7 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
-  --accent-security: #16a34a;
+  --accent-security: #15803d;
   --accent-security-foreground: #ffffff;
   --accent-dev: #7c3aed;
   --accent-dev-foreground: #ffffff;
@@ -26,12 +26,28 @@
   --foreground: #ededed;
   --accent-security: #22c55e;
   --accent-security-foreground: #052e13;
-  --accent-dev: #8b5cf6;
-  --accent-dev-foreground: #f5f3ff;
+  --accent-dev: #c4b5fd;
+  --accent-dev-foreground: #241447;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+html { scroll-padding-top: 5rem; }
+body :focus-visible {
+  outline: 3px solid var(--accent-dev);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  main [style*="opacity"] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

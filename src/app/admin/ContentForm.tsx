@@ -15,8 +15,8 @@ async function handleUpdate(
     try {
         await updateContent(formData);
         return { success: true };
-    } catch (error) {
-        return { error: error instanceof Error ? error.message : "Error desconocido" };
+    } catch {
+        return { error: "No se pudo guardar. Revisa los datos y vuelve a intentarlo." };
     }
 }
 
