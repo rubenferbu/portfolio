@@ -1,58 +1,68 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Rubén Fernández · Portfolio
 
-## Getting Started
+[Visitar el portfolio](https://rubenfernandez.vercel.app/) · [Proyectos](https://rubenfernandez.vercel.app/#proyectos) · [Contacto](https://rubenfernandez.vercel.app/#contacto)
 
-First, run the development server:
+Portfolio personal en español sobre sistemas, desarrollo y ciberseguridad. Reúne proyectos, trayectoria, formación y vías de contacto en una página adaptable con temas claro y oscuro.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
+## Proyectos destacados
+
+| Proyecto | Qué encontrarás |
+| --- | --- |
+| [TimeTrack Pro](https://github.com/rubenferbu/timetrackpro) | Registro de tiempo y gestión de jornadas. |
+| [CyberWatch](https://github.com/rubenferbu/CyberWatch) | Consulta de información sobre vulnerabilidades publicadas. |
+| [Protección Civil Carmona](https://proteccioncivilcarmona.vercel.app/) | Web de voluntariado con información ciudadana, contacto no urgente y redes sociales. |
+
+El catálogo conserva las fichas locales de seis repositorios aunque GitHub no responda. Los metadatos públicos se revalidan cada hora. La ficha de Protección Civil enlaza directamente a su web y se muestra sin consultar GitHub. La búsqueda admite nombres sin tildes. Los filtros de lenguaje se aplican a los proyectos con lenguaje conocido.
+
+## Desarrollo local
+
+El proyecto utiliza Next.js 16, React 19, TypeScript y Tailwind CSS 4. Entorno probado con Node.js 22.24 y pnpm 11.15.
+
+```sh
+git clone https://github.com/rubenferbu/portfolio.git
+cd portfolio
+pnpm install --frozen-lockfile
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre [localhost:3000](http://localhost:3000). Para probar una compilación de producción, detén el servidor de desarrollo y ejecuta `pnpm build` y luego `pnpm start`. La descarga de las fuentes de Google puede requerir conexión a internet.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Integraciones opcionales
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+La portada puede utilizar el catálogo y los textos locales sin credenciales. Guarda las claves de desarrollo en `.env.local` y configura las de producción en el proveedor de alojamiento. Evita incluir secretos en el repositorio o en variables públicas del navegador.
 
-## Learn More
+| Servicio | Comportamiento |
+| --- | --- |
+| GitHub | Consulta los repositorios públicos de `src/config/site.ts` sin token. |
+| Vercel Global Config y Blob | Los textos personalizados, la foto y el CV dependen de la configuración remota. Sin archivos aprobados se omiten sus enlaces. |
+| Auth.js | El panel requiere OAuth con GitHub y autorización en el servidor. |
+| Resend | La acción de contacto requiere `RESEND_API_KEY`. Si falla, se mantiene el enlace de correo directo. |
 
-To learn more about Next.js, take a look at the following resources:
+## Verificación
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Ejecuta desde la raíz del proyecto con los puertos 3284 y 3285 libres.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```sh
+pnpm test
+pnpm lint
+pnpm exec tsc --noEmit
+pnpm build
+pnpm test:ui
+```
 
-## Deploy on Vercel
+- **Vitest** comprueba el catálogo ante fallos parciales y totales, la validación del formulario, permisos, configuración y archivos.
+- **Playwright** abre la compilación local en Edge para Windows y Chromium en los demás sistemas. Si falta Chromium, ejecuta `pnpm exec playwright install chromium`. Comprueba búsqueda, enlaces, navegación por teclado, temas, movimiento reducido y vistas de móvil y escritorio.
+- **Datos de prueba.** Solo los servidores de Playwright cargan `playwright-server.mjs`. Uno proporciona contenido ficticio y simula un rechazo de correo. El otro omite foto y CV y simula un envío aceptado. El navegador recibe un PNG y un PDF generados en memoria.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Estas pruebas no validan el inicio de sesión real, la entrega de correo ni las escrituras en servicios remotos. El límite de envíos funciona por instancia.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Guía del código
 
-## Pruebas locales del portfolio
-
-Con Node 22 y pnpm 11, ejecutar en orden:
-
-    pnpm install --frozen-lockfile
-    pnpm test
-    pnpm lint
-    pnpm exec tsc --noEmit
-    pnpm build
-    pnpm test:ui
-
-Playwright usa Edge en Windows y Chromium en otros sistemas (pnpm exec playwright install chromium).
-Dejar libres los puertos locales 3284 y 3285. El primer servidor usa contenido ficticio
-y simula un rechazo de Resend. El segundo omite la foto y el CV y simula un envio aceptado.
-Solo esos procesos cargan playwright-server.mjs. No se requieren claves de GitHub,
-Vercel ni Resend. La compilacion puede necesitar red para las fuentes de Google.
-
-Playwright intercepta los archivos en el navegador y entrega un PNG y un PDF generados
-en memoria. Vitest comprueba la ruta de descarga con Blob simulado. La suite no verifica
-la cuenta OAuth, el almacenamiento real ni la entrega de correo. No incluye pruebas
-automaticas contra servicios reales.
+| Ruta | Responsabilidad |
+| --- | --- |
+| [src/app/page.tsx](src/app/page.tsx) | Composición de la portada y lectura de contenido. |
+| [src/config/site.ts](src/config/site.ts) | Textos predeterminados, enlaces y selección de proyectos. |
+| [src/lib/github.ts](src/lib/github.ts) | Carga y validación de metadatos públicos. |
+| [src/components](src/components) | Tarjetas, filtros, contacto y efectos estacionales opcionales. |
+| [src/app/portfolio.css](src/app/portfolio.css) | Diseño adaptable y protección de los textos frente a las animaciones. |
+| [src/lib/portfolio.test.ts](src/lib/portfolio.test.ts) · [portfolio.spec.ts](portfolio.spec.ts) | Pruebas unitarias, de integración y de navegador. |

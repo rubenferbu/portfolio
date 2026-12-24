@@ -193,3 +193,29 @@ test("short viewport keeps contact readable and accepts displayed project title"
   await page.getByLabel("Correo").focus();
   await expect(page.getByLabel("Correo")).toBeFocused();
 });
+
+for (const width of [390, 1440]) {
+  test("public volunteering website at " + width, async ({ page }, testInfo) => {
+    await page.setViewportSize({ width, height: 950 });
+    await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "dark" });
+    await page.goto("/");
+    const cards = page.locator("#proyectos article");
+    await expect(cards).toHaveCount(7);
+    const card = cards.nth(2);
+    await expect(card.getByRole("heading")).toHaveText("Protección Civil Carmona");
+    await expect(card.locator("a")).toHaveCount(1);
+    const link = card.getByRole("link", { name: "Visitar la web" });
+    await expect(link).toHaveAttribute("href", "https://proteccioncivilcarmona.vercel.app/");
+    await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+    await expect(card).not.toContainText("GitHub");
+    await card.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({ path: testInfo.outputPath("projects-" + width + ".png") });
+    await page.getByLabel("Buscar proyecto").fill("proteccion civil");
+    await expect(cards).toHaveCount(1);
+    await expect(cards.first()).toContainText("Carmona");
+    await page.getByLabel("Buscar proyecto").fill("voluntariado");
+    await expect(cards).toHaveCount(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  });
+}

@@ -9,7 +9,7 @@ export default async function Projects() {
             <div className="sectionhead">
               <div><p className="eyebrow">Portfolio / proyectos destacados</p>
               <h2>Trabajo que se puede demostrar.</h2></div>
-              <p>Explora el c&oacute;digo de cada proyecto. Las miniaturas son ilustraciones con datos ficticios.</p>
+              <p>Visita las webs y explora los repositorios disponibles. Las miniaturas son ilustraciones.</p>
             </div>
             <ProjectsClient repos={repos} />
         </section>

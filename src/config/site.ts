@@ -38,6 +38,12 @@ export const siteConfig = {
     description:
       "Estoy buscando mi primera oportunidad como desarrollador junior, y también abierto a colaboraciones freelance. Actualmente en Carmona (Sevilla), con disponibilidad para trabajar en remoto o desplazarme según el proyecto.",
   },
+  civicProject: {
+    name: "Protección Civil Carmona",
+    homepage: "https://proteccioncivilcarmona.vercel.app/",
+    description: "Web de voluntariado con avisos para la ciudadanía, orientación para incorporarse al equipo y acceso al contacto no urgente y a las redes sociales.",
+    tags: ["Diseño responsive", "Navegación por teclado"],
+  },
   featuredRepos: [
     { repo: "rubenferbu/timetrackpro", area: "dev", summary: "TimeTrack Pro es mi proyecto de registro de tiempo." },
     { repo: "rubenferbu/CyberWatch", area: "security", summary: "CyberWatch es mi proyecto de ciberseguridad." },
