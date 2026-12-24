@@ -16,6 +16,46 @@ export default function Winter() {
     const html = document.documentElement;
     html.dataset.season = "christmas";
 
+    const scene = document.getElementById("winterScene");
+    const tree = scene.querySelector(".sceneTree");
+    const canvas = document.getElementById("snowCanvas");
+    const footer = document.querySelector("footer");
+    const foreground = [
+      "main a", "main button", "main input", "main textarea", "main label",
+      "main p", "main h1", "main h2", "main h3", "main li", ".quickstack",
+      ".visual", ".season", ".nav", ".card", ".cred", ".pathcard", ".preview",
+    ].join(",");
+    function protectContent() {
+      const height = window.innerHeight;
+      const bounds = tree.getBoundingClientRect();
+      const nearFooter = footer && footer.getBoundingClientRect().top <= height;
+      let collision = nearFooter;
+      let floorBusy = nearFooter;
+      let railBusy = nearFooter;
+      let skyBusy = nearFooter;
+      for (const el of document.querySelectorAll(foreground)) {
+        const rect = el.getBoundingClientRect();
+        if (!rect.width || rect.bottom <= 0 || rect.top >= height) continue;
+        if (rect.bottom > height - 34) floorBusy = true;
+        if (rect.bottom > height - 64) railBusy = true;
+        if (rect.top < 230 && rect.bottom > 60) skyBusy = true;
+        if (rect.left < bounds.right + 8 && rect.right > bounds.left - 8
+          && rect.top < bounds.bottom + 8 && rect.bottom > bounds.top - 8) collision = true;
+      }
+      // The ridge reaches 27px plus 4px of waves. Falling flakes stay active.
+      canvas.style.clipPath = floorBusy ? "inset(0 0 34px)" : "";
+      scene.toggleAttribute("data-collision", Boolean(collision));
+      scene.toggleAttribute("data-rail-busy", Boolean(railBusy));
+      scene.toggleAttribute("data-sky-busy", Boolean(skyBusy));
+    }
+    const observer = new ResizeObserver(protectContent);
+    observer.observe(document.body);
+    observer.observe(tree);
+    listen(window, "scroll", protectContent, { passive: true });
+    listen(window, "resize", protectContent);
+    listen(document, "click", () => queueMicrotask(protectContent));
+    protectContent();
+
 (()=>{const root=document.documentElement;const $=id=>document.getElementById(id);let visitor="";const banner=$("holidayBanner"),dialog=$("personalDialog"),greeting=$("greeting");function refresh(){greeting.textContent=visitor?("¡Felices fiestas, "+visitor+"!"):"¡Felices fiestas!";}
 listen($("season"),"click",()=>{const christmas=root.dataset.season!=="christmas";root.dataset.season=christmas?"christmas":"normal";banner.hidden=false;$("season").textContent=christmas?"❄ Navidad: ON":"❄ Navidad: OFF";$("season").setAttribute("aria-pressed",String(christmas))});
 function personalize(){root.dataset.season="christmas";$("season").textContent="❄ Navidad: ON";$("season").setAttribute("aria-pressed","true");banner.hidden=false;$("visitorName").value=visitor;dialog.showModal();$("visitorName").focus()}
@@ -38,7 +78,7 @@ listen($("resetName"),"click",()=>{visitor="";refresh();dialog.close()});listen(
  for(const f of flakes){f.y+=f.speed*dt;f.x+= (f.drift+8*Math.sin(elapsed+f.phase))*dt;if(f.x<-5)f.x=w+5;if(f.x>w+5)f.x=-5;if(f.y>=h-snow-f.r){snow=Math.min(maxSnow,snow+.04+f.r*.013);Object.assign(f,flake(false))}}
  displayGifts(Math.min(gifts.length,Math.floor(elapsed/4.2)+1));drawSnow();frame=requestAnimationFrame(loop)}
  function sync(){root.dataset.fx=enabled?'on':'off';control.textContent=enabled?'✦ Efectos: ON':'✦ Efectos: OFF';control.setAttribute('aria-pressed',String(enabled));if(frame)cancelAnimationFrame(frame);frame=0;last=0;
- if(root.dataset.season!=='christmas'||!enabled)return;if(media.matches){flakes=[];snow=12;displayGifts(gifts.length);drawSnow();return;}if(document.hidden)return;frame=requestAnimationFrame(loop)}
+ if(root.dataset.season!=='christmas'||!enabled)return;if(media.matches){flakes=[];snow=12;displayGifts(gifts.length);drawSnow();return;}if(document.hidden)return;if(!flakes.length)resize();frame=requestAnimationFrame(loop)}
  listen(control,'click',()=>{enabled=!enabled;sync()});listen(document.getElementById('season'),'click',()=>{if(root.dataset.season==='christmas'){snow=2;elapsed=0;displayGifts(0)}sync()});
  listen(document.getElementById('nameControl'),'click',sync);listen(document.getElementById('personalize'),'click',sync);
  listen(window,'resize',()=>{resize();sync()},{passive:true});listen(document,'visibilitychange',sync);listen(media,'change',sync);resize();sync();
@@ -46,6 +86,7 @@ listen($("resetName"),"click",()=>{visitor="";refresh();dialog.close()});listen(
 })();
 
     return () => {
+      observer.disconnect();
       controller.abort();
       stop();
       delete html.dataset.season;

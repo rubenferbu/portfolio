@@ -17,12 +17,8 @@ export default function Contact() {
     );
 
     return (
-        <motion.section
+        <section
             id="contacto"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.5 }}
             className="mx-auto max-w-4xl px-4 py-14"
         >
             <h2 className="mb-10 text-center text-3xl font-bold tracking-tight">
@@ -96,6 +92,6 @@ export default function Contact() {
                     </form>
                 )}
             </div>
-        </motion.section>
+        </section>
     );
 }

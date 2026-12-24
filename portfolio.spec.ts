@@ -45,7 +45,7 @@ for (const width of [390, 1440, 1647, 1920]) {
       expect(margins).toHaveLength(3);
       expect(margins.flat().every(edge => Math.abs(edge - margins[0][0]) < 1)).toBe(true);
       const tree = await page.locator(".sceneTree").boundingBox();
-      expect(tree?.width).toBeLessThanOrEqual(235);
+      if (tree) expect(tree.width).toBeLessThanOrEqual(235);
       await page.keyboard.press("Tab");
       await expect(page.locator(":focus")).toBeVisible();
     });
@@ -103,4 +103,93 @@ test("winter controls and voluntary greeting", async ({ page }) => {
   await expect(page.locator("html")).toHaveClass(/dark/);
   await page.getByLabel("Buscar proyecto").fill("CyberWatch");
   await expect(page.locator("#proyectos article")).toHaveCount(1);
+});
+
+for (const width of [320, 390, 768, 1363, 1647, 1920]) {
+  test("safe winter layers and external links at " + width, async ({ page }, testInfo) => {
+    const errors: string[] = [];
+    page.on("pageerror", error => errors.push(error.message));
+    await page.setViewportSize({ width, height: width === 1363 ? 936 : 900 });
+    const response = await page.goto("/");
+    expect(response?.headers()["x-content-type-options"]).toBe("nosniff");
+    await expect(page.locator("html")).toHaveAttribute("data-fx", "on");
+    const links = page.locator("#credenciales a, footer a");
+    await expect(links).toHaveCount(8);
+    for (const link of await links.all()) {
+      await expect(link.locator('[aria-hidden="true"]')).toHaveText("\u2197");
+      await expect(link).not.toHaveAccessibleName(/nearr|\u2197/);
+      await expect(link).not.toContainText("nearr");
+    }
+    await expect(page.locator('a[target="_blank"]:not([rel~="noopener"])')).toHaveCount(0);
+    await expect(page.locator(".links a[href='#contacto']")).toBeVisible();
+    for (const selector of ["#snowCanvas", "#winterScene"]) {
+      await expect(page.locator(selector)).toHaveAttribute("aria-hidden", "true");
+      await expect(page.locator(selector)).toHaveCSS("pointer-events", "none");
+    }
+    for (const selector of [".hero .actions", ".quickstack", ".projectLink", "#contacto button", "footer"]) {
+      if (selector !== ".hero .actions") {
+        await page.locator(selector).first().evaluate(el => el.scrollIntoView({block: "end", behavior: "instant"}));
+      }
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve(true)))));
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+      const conflicts = await page.evaluate(() => {
+        const visible = (el: Element) => getComputedStyle(el).visibility === "visible" && getComputedStyle(el).display !== "none";
+        const decorations = [...document.querySelectorAll(".trainRun,.sleighRun,.sceneTree")].filter(visible);
+        const protectedItems = [...document.querySelectorAll("a,button,footer,.quickstack")].filter(visible);
+        return protectedItems.some(el => {
+          const r = el.getBoundingClientRect();
+          if (!r.width || r.top >= innerHeight || r.bottom <= 0) return false;
+          if (r.bottom > innerHeight - 30 && getComputedStyle(document.querySelector("canvas")!).clipPath === "none") return true;
+          return decorations.some(item => {
+            const d = item.getBoundingClientRect();
+            return d.left < r.right && d.right > r.left && d.bottom > r.top && d.top < r.bottom;
+          });
+        });
+      });
+      expect(conflicts, selector).toBe(false);
+      if (selector === "footer") await expect(page.locator("#contacto")).toHaveCSS("opacity", "1");
+      if (selector === "footer" || (selector === ".hero .actions" && width === 1363)) {
+        await page.screenshot({ path: testInfo.outputPath(selector === "footer" ? "footer.png" : "top.png") });
+      }
+    }
+    await expect(page.locator(".sceneTree")).toBeHidden();
+    await expect(page.locator(".trainRun")).toBeHidden();
+    await page.locator("footer a").first().focus();
+    await page.keyboard.press("Tab");
+    await expect(page.locator("footer a").last()).toBeFocused();
+    await page.keyboard.press("Control+Home");
+    await page.locator("#effects").focus();
+    await page.keyboard.press("Space");
+    await expect(page.locator("#snowCanvas")).toBeHidden();
+    await page.keyboard.press("Space");
+    await expect(page.locator("#snowCanvas")).toBeVisible();
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(page.locator(".gift")).toHaveCount(6);
+    await expect(page.locator(".gift").last()).toHaveCSS("opacity", "1");
+    await expect(page.locator(".sleighRun")).toBeHidden();
+    expect(errors).toEqual([]);
+  });
+}
+
+test("200% browser pinch zoom", async ({ page, context }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/");
+  const cdp = await context.newCDPSession(page);
+  await cdp.send("Emulation.setPageScaleFactor", { pageScaleFactor: 2 });
+  expect(await page.evaluate(() => visualViewport?.scale)).toBe(2);
+  await page.locator("footer a").last().focus();
+  await expect(page.locator("footer a").last()).toBeFocused();
+  await expect(page.locator(".sceneTree")).toBeHidden();
+});
+
+test("short viewport keeps contact readable and accepts displayed project title", async ({ page }) => {
+  await page.setViewportSize({width: 320, height: 240});
+  await page.goto("/");
+  await page.getByLabel("Buscar proyecto").fill("TimeTrack Pro");
+  await expect(page.locator("#proyectos article h3")).toHaveText("TimeTrack Pro");
+  await page.locator(".links a[href='#contacto']").click();
+  await expect(page.locator("#contacto")).toBeInViewport();
+  await expect(page.locator("#contacto")).toHaveCSS("opacity", "1");
+  await page.getByLabel("Correo").focus();
+  await expect(page.getByLabel("Correo")).toBeFocused();
 });

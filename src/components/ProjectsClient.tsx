@@ -17,10 +17,12 @@ export default function ProjectsClient({ repos }: { repos: GitHubRepo[] }) {
     }, [repos]);
 
     const filteredRepos = useMemo(() => {
+        const query = search.toLowerCase().trim();
+        const compact = query.replace(/\s+/g, "");
         return repos.filter((repo) => {
             const matchesSearch =
-                repo.name.toLowerCase().includes(search.toLowerCase()) ||
-                (repo.description?.toLowerCase().includes(search.toLowerCase()) ?? false);
+                repo.name.toLowerCase().includes(compact) ||
+                (repo.description?.toLowerCase().includes(query) ?? false);
             const matchesLanguage = !selectedLanguage || repo.language === selectedLanguage;
             return matchesSearch && matchesLanguage;
         });

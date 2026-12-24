@@ -30,7 +30,7 @@ export default function About({
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.3 }}
+                    viewport={{ once: true, amount: "some" }}
                     transition={{ duration: 0.5 }}
                     className="flex h-full flex-col rounded-xl border border-neutral-200 p-6 dark:border-neutral-800"
                 >
@@ -52,7 +52,7 @@ export default function About({
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.3 }}
+                    viewport={{ once: true, amount: "some" }}
                     transition={{ duration: 0.5, delay: 0.1 }}
                     className="flex h-full flex-col rounded-xl border border-neutral-200 p-6 dark:border-neutral-800"
                 >
@@ -68,7 +68,7 @@ export default function About({
                 <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.3 }}
+                    viewport={{ once: true, amount: "some" }}
                     transition={{ duration: 0.5, delay: 0.2 }}
                     className="flex h-full flex-col rounded-xl border border-neutral-200 p-6 dark:border-neutral-800"
                 >

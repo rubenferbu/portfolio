@@ -33,7 +33,7 @@ export default async function Home() {
           {siteConfig.credentials.map(item => (
             <a key={item.id} className="cred" target="_blank" rel="noopener noreferrer"
               href={item.type === "credly" ? item.secondaryUrl : item.type === "image" ? item.image : item.verifyUrl}>
-              <b>{item.title}</b><p>{item.issuer} &nearr;</p>
+              <b>{item.title}</b><p>{item.issuer} <span aria-hidden="true">↗</span></p>
             </a>
           ))}
         </div>
@@ -42,8 +42,8 @@ export default async function Home() {
     </main>
     <footer className="footer"><div className="wrap">
       <span>&copy; {siteConfig.name}</span>
-      <a href={siteConfig.social.linkedin}>LinkedIn &nearr;</a>
-      <a href={siteConfig.social.github}>GitHub &nearr;</a>
+      <a href={siteConfig.social.linkedin}>LinkedIn <span aria-hidden="true">↗</span></a>
+      <a href={siteConfig.social.github}>GitHub <span aria-hidden="true">↗</span></a>
       <span>Curiosidad sin l&iacute;mites.</span>
     </div></footer>
   </>;
